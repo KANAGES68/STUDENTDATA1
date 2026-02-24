@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SJKT Sg Tok Pawang | Student Search System</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-decoration blur-1"></div>
+    <div class="bg-decoration blur-2"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://img.icons8.com/parakeet-line/100/ffffff/student-male.png" alt="Logo">
+                <h1>ICT Student Data</h1>
+            </div>
+            <p class="subtitle">Official Student Information Lookup System</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-box">
+                    <img src="https://img.icons8.com/ios/50/737373/search--v1.png" alt="Search" class="search-icon">
+                    <input type="text" id="studentSearch" placeholder="Search by name, IC number, or class...">
+                    <div id="searchCounter" class="search-counter">0 records found</div>
+                </div>
+                <!-- Container for dynamic class filters -->
+                <div id="classFilter" class="class-filter"></div>
+            </div>
+
+            <div id="resultsGrid" class="results-grid">
+                <div class="initial-msg">Type something to start searching...</div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <span>© 2026 SJKT SUNGAI TOK PAWANG (KBD3081)</span>
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    <span id="dbSource">Local Database</span>
+                </div>
+                <a href="admin.html" class="btn-admin-link">Admin Panel</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Student Detail Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody">
+                <!-- Data populated via app.js -->
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .btn-admin-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .btn-admin-link:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+    </style>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+
+    <script src="../ICT_Attendance_System/scripts/firebase-config.js"></script>
+    <script src="data/students_data.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>
